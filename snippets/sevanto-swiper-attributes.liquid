@@ -1,0 +1,15 @@
+{% doc %}
+Outputs translated accessibility attributes for a Sevanto Swiper instance.
+@param {string} label - Required accessible name describing the carousel content
+@example
+<div class="swiper" data-sevanto-swiper {% render 'sevanto-swiper-attributes', label: 'Wedding edits' %}>
+{% enddoc %}
+role="group"
+aria-roledescription="{{ 'sections.swiper.carousel_role' | t | escape }}"
+aria-label="{{ label | escape }}"
+data-swiper-role-description="{{ 'sections.swiper.carousel_role' | t | escape }}"
+data-swiper-slide-role-description="{{ 'sections.swiper.slide_role' | t | escape }}"
+data-swiper-slide-label="{{ 'sections.swiper.slide_label' | t | escape }}"
+data-swiper-prev-label="{{ 'sections.swiper.previous' | t | escape }}"
+data-swiper-next-label="{{ 'sections.swiper.next' | t | escape }}"
+data-swiper-bullet-label="{{ 'sections.swiper.go_to_slide' | t | escape }}"

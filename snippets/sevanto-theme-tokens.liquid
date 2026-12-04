@@ -1,0 +1,108 @@
+{% doc %}
+Renders Sevanto's global design tokens as CSS custom properties.
+@param {font} heading_font - Selected display and heading font
+@param {font} body_font - Selected body and interface font
+@example
+{% render 'sevanto-theme-tokens', heading_font: heading_font, body_font: body_font %}
+{% enddoc %}
+{% style %}
+  {{ heading_font | font_face: font_display: 'swap' }}
+  {{ body_font | font_face: font_display: 'swap' }}
+  :root {
+    {% if heading_font.system? %}
+      --font-heading-family: Georgia, 'Times New Roman', serif;
+    {% else %}
+      --font-heading-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    {% endif %}
+    {% if body_font.system? %}
+      --font-body-family: Arial, Helvetica, sans-serif;
+    {% else %}
+      --font-body-family: {{ body_font.family }}, {{ body_font.fallback_families }};
+    {% endif %}
+    --color-page-background: {{ settings.color_page_background }};
+    --color-section-background: {{ settings.color_section_background }};
+    --color-card-background: {{ settings.color_card_background }};
+    --color-overlay-background: {{ settings.color_overlay_background }};
+    --color-text-primary: {{ settings.color_text_primary }};
+    --color-text-secondary: {{ settings.color_text_secondary }};
+    --color-text-inverse: {{ settings.color_text_inverse }};
+    --color-text-link: {{ settings.color_text_link }};
+    --color-header-background: {{ settings.color_header_background }};
+    --color-header-text: {{ settings.color_header_text }};
+    --color-header-border: {{ settings.color_header_border }};
+    --color-mega-menu-background: {{ settings.color_mega_menu_background }};
+    --color-announcement-background: {{ settings.color_announcement_background }};
+    --color-announcement-text: {{ settings.color_announcement_text }};
+    --color-footer-background: {{ settings.color_footer_background }};
+    --color-footer-heading: {{ settings.color_footer_heading }};
+    --color-footer-text: {{ settings.color_footer_text }};
+    --color-footer-muted: {{ settings.color_footer_muted }};
+    --color-footer-border: {{ settings.color_footer_border }};
+    --color-button-primary-background: {{ settings.color_button_primary_background }};
+    --color-button-primary-text: {{ settings.color_button_primary_text }};
+    --color-button-primary-hover-background: {{ settings.color_button_primary_hover_background }};
+    --color-button-primary-hover-text: {{ settings.color_button_primary_hover_text }};
+    --color-button-secondary-background: {{ settings.color_button_secondary_background }};
+    --color-button-secondary-text: {{ settings.color_button_secondary_text }};
+    --color-button-secondary-border: {{ settings.color_button_secondary_border }};
+    --color-button-secondary-hover-background: {{ settings.color_button_secondary_hover_background }};
+    --color-button-secondary-hover-text: {{ settings.color_button_secondary_hover_text }};
+    --color-input-background: {{ settings.color_input_background }};
+    --color-input-text: {{ settings.color_input_text }};
+    --color-input-border: {{ settings.color_input_border }};
+    --color-focus-outline: {{ settings.color_focus_outline }};
+    --color-sale: {{ settings.color_sale }};
+    --color-success: {{ settings.color_success }};
+    --color-error: {{ settings.color_error }};
+    --color-accent-detail: {{ settings.color_accent_detail }};
+    --color-ink: var(--color-text-primary);
+    --color-paper: var(--color-section-background);
+    --color-surface: var(--color-page-background);
+    --color-accent: var(--color-text-link);
+    --color-accent-text: var(--color-button-primary-text);
+    --color-gold: var(--color-accent-detail);
+    --color-muted: var(--color-text-secondary);
+    --color-border: var(--color-header-border);
+    --page-width: {{ settings.page_width }}px;
+    --page-gutter-desktop: {{ settings.page_gutter_desktop }}px;
+    --page-gutter-mobile: {{ settings.page_gutter_mobile }}px;
+    --section-space-desktop: {{ settings.section_space_desktop }}px;
+    --section-space-mobile: {{ settings.section_space_mobile }}px;
+    --grid-gap: {{ settings.grid_gap }}px;
+    --logo-width: {{ settings.logo_width }}px;
+    --font-heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    --font-body-size: {{ settings.body_font_size }}px;
+    --font-body-line-height: {{ settings.body_line_height }};
+    --font-size-display: clamp(2.75rem, calc(5.8vw * var(--font-heading-scale)), 6.5rem);
+    --font-size-page-title: clamp(2.25rem, calc(4.2vw * var(--font-heading-scale)), 4.75rem);
+    --font-size-section-title: clamp(1.8rem, calc(2.8vw * var(--font-heading-scale)), 3.4rem);
+    --font-size-card-title: clamp(0.95rem, 1.2vw, 1.1rem);
+    --font-size-meta: 0.75rem;
+    --card-radius: {{ settings.card_radius }}px;
+    --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-surface: cubic-bezier(0.32, 0.72, 0, 1);
+    {% if settings.enable_motion %}
+      --motion-fast: 140ms;
+      --motion-enter: 240ms;
+      --motion-surface: 320ms;
+    {% else %}
+      --motion-fast: 0ms;
+      --motion-enter: 0ms;
+      --motion-surface: 0ms;
+    {% endif %}
+    {% if settings.button_shape == 'pill' %}
+      --button-radius: 999px;
+    {% elsif settings.button_shape == 'soft' %}
+      --button-radius: 4px;
+    {% else %}
+      --button-radius: 0px;
+    {% endif %}
+    {% if settings.product_image_ratio == 'square' %}
+      --product-image-ratio: 1 / 1;
+    {% elsif settings.product_image_ratio == 'landscape' %}
+      --product-image-ratio: 4 / 3;
+    {% else %}
+      --product-image-ratio: 3 / 4;
+    {% endif %}
+  }
+{% endstyle %}

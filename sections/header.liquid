@@ -1,0 +1,63 @@
+{% liquid
+  assign header_menu = section.settings.menu
+  assign brand_name = settings.brand_name | default: shop.name
+%}
+<header class="site-header" role="banner">
+  <div class="site-header__inner page-width">
+    <details class="site-header__mobile-nav">
+      <summary aria-label="{{ 'sections.header.open_menu' | t }}">
+        <span class="site-header__menu-icon" aria-hidden="true">☰</span>
+        <span class="visually-hidden">{{ 'sections.header.menu' | t }}</span>
+      </summary>
+      <nav class="site-header__mobile-panel" aria-label="{{ 'sections.header.mobile_navigation' | t }}">
+        {% if header_menu != blank %}
+          <ul role="list">
+            {% for link in header_menu.links %}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </nav>
+    </details>
+
+    <a class="site-header__brand" href="{{ routes.root_url }}" aria-label="{{ brand_name | escape }} — {{ 'sections.header.home' | t }}">
+      {% if settings.logo != blank %}
+        {{ settings.logo | image_url: width: 560 | image_tag: widths: '120, 180, 240, 360, 560', width: settings.logo_width, alt: brand_name, class: 'site-header__logo' }}
+      {% else %}
+        <span class="site-header__wordmark">{{ brand_name | escape }}</span>
+      {% endif %}
+    </a>
+
+    <nav class="site-header__desktop-nav" aria-label="{{ 'sections.header.primary_navigation' | t }}">
+      {% if header_menu != blank %}
+        <ul role="list">
+          {% for link in header_menu.links %}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </nav>
+
+    <div class="site-header__utilities">
+      <a href="{{ routes.search_url }}" aria-label="{{ 'sections.header.search' | t }}">{{ 'sections.header.search' | t }}</a>
+      {% if shop.customer_accounts_enabled %}
+        <a class="site-header__account-link" href="{{ routes.account_url }}" aria-label="{{ 'sections.header.account' | t }}">{{ 'sections.header.account' | t }}</a>
+      {% endif %}
+      <a href="{{ routes.cart_url }}" aria-label="{{ 'sections.header.cart' | t }} ({{ cart.item_count }})">
+        {{ 'sections.header.cart' | t }} <span class="site-header__cart-count">{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Main menu" }
+  ],
+  "presets": [
+    { "name": "Header" }
+  ]
+}
+{% endschema %}

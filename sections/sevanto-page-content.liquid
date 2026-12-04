@@ -1,0 +1,223 @@
+{% case template.name %}
+  {% when 'index' %}
+    <section class="sevanto-home-intro page-width section-space">
+      {% if shop.description != blank %}
+        <div class="sevanto-home-intro__copy">{{ shop.description }}</div>
+      {% endif %}
+      <a class="button button--secondary" href="{{ routes.all_products_collection_url }}">{{ 'sections.content.explore_all' | t }}</a>
+    </section>
+
+  {% when 'product' %}
+    <section class="sevanto-product page-width section-space">
+      <div class="sevanto-product__gallery">
+        {% if product.media.size > 0 %}
+          {% for media in product.media limit: 6 %}
+            {% if media.preview_image != blank %}
+              <div class="sevanto-product__image">
+                {{ media.preview_image | image_url: width: 1200 | image_tag: widths: '480, 720, 960, 1200', loading: 'lazy', alt: media.alt }}
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% elsif product.featured_image != blank %}
+          {{ product.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: product.title }}
+        {% endif %}
+      </div>
+      <div class="sevanto-product__details">
+        {% if settings.show_product_vendor %}<p class="eyebrow">{{ product.vendor | escape }}</p>{% endif %}
+        <p class="sevanto-product__price">{{ product.selected_or_first_available_variant.price | money }}</p>
+        {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
+          <p class="price--compare">{{ product.selected_or_first_available_variant.compare_at_price | money }}</p>
+        {% endif %}
+        {% if product.description != blank %}<div class="sevanto-product__description">{{ product.description }}</div>{% endif %}
+        {% form 'product', product, class: 'sevanto-product__form' %}
+          {% if product.variants.size > 1 %}
+            <label for="SevantoVariant-{{ section.id }}">{{ 'sections.content.choose_variant' | t }}</label>
+            <select class="field" id="SevantoVariant-{{ section.id }}" name="id">
+              {% for variant in product.variants %}
+                <option value="{{ variant.id }}"{% if variant == product.selected_or_first_available_variant %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>
+                  {{ variant.title | escape }} — {{ variant.price | money }}{% unless variant.available %} ({{ 'sections.content.sold_out' | t }}){% endunless %}
+                </option>
+              {% endfor %}
+            </select>
+          {% else %}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          {% endif %}
+          <label for="SevantoQuantity-{{ section.id }}">{{ 'sections.content.quantity' | t }}</label>
+          <input class="field" id="SevantoQuantity-{{ section.id }}" type="number" name="quantity" min="1" value="1">
+          <button class="button button--primary" type="submit" name="add"{% unless product.available %} disabled{% endunless %}>
+            {% if product.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'sections.content.sold_out' | t }}{% endif %}
+          </button>
+          {{ form | payment_button }}
+        {% endform %}
+      </div>
+    </section>
+
+  {% when 'collection' %}
+    <section class="sevanto-collection page-width section-space">
+      {% paginate collection.products by 12 %}
+        <div class="sevanto-product-grid">
+          {% for product in collection.products %}
+            <article class="sevanto-product-card">
+              <a class="sevanto-product-card__media" href="{{ product.url }}">
+                {% if product.featured_image != blank %}
+                  {{ product.featured_image | image_url: width: 800 | image_tag: widths: '320, 480, 640, 800', loading: 'lazy', alt: product.featured_image.alt | default: product.title }}
+                {% else %}
+                  {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {% endif %}
+              </a>
+              <h2 class="product-title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h2>
+              <p class="price">{{ product.price | money }}</p>
+            </article>
+          {% else %}
+            <p>{{ 'sections.content.no_products' | t }}</p>
+          {% endfor %}
+        </div>
+        {{ paginate | default_pagination }}
+      {% endpaginate %}
+    </section>
+
+  {% when 'list-collections' %}
+    <section class="sevanto-collection-list page-width section-space">
+      <div class="sevanto-collection-grid">
+        {% for collection in collections %}
+          {% unless collection.handle == 'frontpage' %}
+            <a class="sevanto-collection-card" href="{{ collection.url }}">
+              {% if collection.image != blank %}
+                {{ collection.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: collection.title }}
+              {% elsif collection.products.first.featured_image != blank %}
+                {{ collection.products.first.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: collection.title }}
+              {% endif %}
+              <span>{{ collection.title | escape }}</span>
+            </a>
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </section>
+
+  {% when 'cart' %}
+    <section class="sevanto-cart page-width section-space">
+      {% if cart.item_count > 0 %}
+        {% form 'cart', cart %}
+          <div class="sevanto-cart__items">
+            {% for item in cart.items %}
+              <article class="sevanto-cart__item">
+                {% if item.image != blank %}
+                  <a href="{{ item.url }}">{{ item.image | image_url: width: 320 | image_tag: loading: 'lazy', alt: item.product.title }}</a>
+                {% endif %}
+                <div>
+                  <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                  {% unless item.variant.title == 'Default Title' %}<p>{{ item.variant.title | escape }}</p>{% endunless %}
+                  <p>{{ item.final_line_price | money }}</p>
+                  <label for="CartQuantity-{{ forloop.index }}">{{ 'sections.content.quantity' | t }}</label>
+                  <input class="field" id="CartQuantity-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+                  <a href="{{ item.url_to_remove }}">{{ 'sections.content.remove' | t }}</a>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+          <div class="sevanto-cart__summary">
+            <p>{{ 'sections.content.subtotal' | t }} <strong>{{ cart.total_price | money }}</strong></p>
+            <button class="button button--secondary" type="submit" name="update">{{ 'sections.content.update_cart' | t }}</button>
+            <button class="button button--primary" type="submit" name="checkout">{{ 'sections.content.checkout' | t }}</button>
+          </div>
+        {% endform %}
+      {% else %}
+        <p>{{ 'sections.content.cart_empty' | t }}</p>
+        <a class="button button--primary" href="{{ routes.all_products_collection_url }}">{{ 'sections.content.continue_shopping' | t }}</a>
+      {% endif %}
+    </section>
+
+  {% when 'search' %}
+    <section class="sevanto-search page-width section-space">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="sevanto-search__form">
+        <label for="SevantoSearchInput">{{ 'sections.content.search_label' | t }}</label>
+        <input class="field" id="SevantoSearchInput" type="search" name="q" value="{{ search.terms | escape }}">
+        <button class="button button--primary" type="submit">{{ 'sections.content.search' | t }}</button>
+      </form>
+      {% if search.performed %}
+        <div class="sevanto-product-grid">
+          {% for result in search.results %}
+            <article class="sevanto-product-card">
+              {% if result.featured_image != blank %}<a href="{{ result.url }}">{{ result.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: result.title }}</a>{% endif %}
+              <h2 class="product-title"><a href="{{ result.url }}">{{ result.title | escape }}</a></h2>
+              {% if result.object_type == 'product' %}<p class="price">{{ result.price | money }}</p>{% endif %}
+            </article>
+          {% else %}
+            <p>{{ 'sections.content.no_search_results' | t }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </section>
+
+  {% when 'page' %}
+    <section class="sevanto-page-content page-width section-space">
+      {% if page.template_suffix == 'contact' %}
+        {% form 'contact', class: 'sevanto-contact-form' %}
+          {% if form.posted_successfully? %}<p class="status--success" role="status">{{ 'sections.content.contact_success' | t }}</p>{% endif %}
+          {{ form.errors | default_errors }}
+          <label for="ContactName">{{ 'sections.content.contact_name' | t }}</label>
+          <input class="field" id="ContactName" type="text" name="contact[name]" autocomplete="name" value="{{ form.name | escape }}">
+          <label for="ContactEmail">{{ 'sections.content.contact_email' | t }}</label>
+          <input class="field" id="ContactEmail" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | escape }}">
+          <label for="ContactPhone">{{ 'sections.content.contact_phone' | t }}</label>
+          <input class="field" id="ContactPhone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone | escape }}">
+          <label for="ContactMessage">{{ 'sections.content.contact_message' | t }}</label>
+          <textarea class="field" id="ContactMessage" name="contact[body]" rows="6" required>{{ form.body }}</textarea>
+          <button class="button button--primary" type="submit">{{ 'sections.content.contact_submit' | t }}</button>
+        {% endform %}
+      {% else %}
+        <div class="rte">{{ page.content }}</div>
+      {% endif %}
+    </section>
+  {% when 'blog' %}
+    <section class="sevanto-blog page-width section-space">
+      {% paginate blog.articles by 10 %}
+        <div class="sevanto-article-grid">
+          {% for article in blog.articles %}
+            <article class="sevanto-article-card">
+              {% if article.image != blank %}<a href="{{ article.url }}">{{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: article.image.alt | default: article.title }}</a>{% endif %}
+              <p class="eyebrow">{{ article.published_at | date: '%d %B %Y' }}</p>
+              <h2><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+              <p>{{ article.excerpt_or_content | strip_html | truncate: 180 }}</p>
+              <a href="{{ article.url }}">{{ 'sections.content.read_article' | t }}</a>
+            </article>
+          {% endfor %}
+        </div>
+        {{ paginate | default_pagination }}
+      {% endpaginate %}
+    </section>
+
+  {% when 'article' %}
+    <article class="sevanto-article page-width section-space">
+      {% if article.image != blank %}{{ article.image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: article.image.alt | default: article.title }}{% endif %}
+      <p class="eyebrow">{{ article.published_at | date: '%d %B %Y' }}</p>
+      <div class="rte">{{ article.content }}</div>
+    </article>
+
+  {% when '404' %}
+    <section class="sevanto-empty-state page-width section-space">
+      <h2>{{ 'templates.404.title' | t }}</h2>
+      <p>{{ 'templates.404.subtext' | t }}</p>
+      <a class="button button--primary" href="{{ routes.root_url }}">{{ 'templates.404.button' | t }}</a>
+    </section>
+
+  {% when 'password' %}
+    <section class="sevanto-password page-width section-space">
+      {% form 'storefront_password' %}
+        <label for="StorePassword">{{ 'sections.content.password_label' | t }}</label>
+        <input class="field" id="StorePassword" type="password" name="password">
+        <button class="button button--primary" type="submit">{{ 'sections.content.password_submit' | t }}</button>
+        {{ form.errors | default_errors }}
+      {% endform %}
+    </section>
+{% endcase %}
+
+{% schema %}
+{
+  "name": "Page content",
+  "settings": [],
+  "presets": [
+    { "name": "Page content" }
+  ]
+}
+{% endschema %}

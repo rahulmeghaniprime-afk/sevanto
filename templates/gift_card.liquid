@@ -1,0 +1,9 @@
+{% section 'sevanto-simple-banner' %}
+<section class="sevanto-gift-card page-width section-space">
+  <h2>{{ 'gift_cards.issued.subtext' | t }}</h2>
+  <p>{{ gift_card.balance | money }}</p>
+  <p>{{ gift_card.code | format_code }}</p>
+  {% if gift_card.enabled == false %}<p>{{ 'gift_cards.issued.disabled' | t }}</p>{% endif %}
+  {% if gift_card.expired %}<p>{{ 'gift_cards.issued.expired' | t }} {{ gift_card.expires_on | date: '%d %B %Y' }}</p>{% endif %}
+  <a class="button button--primary" href="{{ routes.root_url }}">{{ 'gift_cards.issued.shop_link' | t }}</a>
+</section>

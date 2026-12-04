@@ -1,0 +1,13 @@
+{% section 'sevanto-simple-banner' %}
+<div class="page-width section-space customer-template">
+  <h1>{{ 'customer.login.title' | t }}</h1>
+  {% form 'customer_login' %}
+    {{ form.errors | default_errors }}
+    <label for="CustomerEmail">{{ 'customer.login.email' | t }}</label>
+    <input class="field" id="CustomerEmail" type="email" name="customer[email]" autocomplete="email" required>
+    <label for="CustomerPassword">{{ 'customer.login.password' | t }}</label>
+    <input class="field" id="CustomerPassword" type="password" name="customer[password]" autocomplete="current-password" required>
+    <button class="button button--primary" type="submit">{{ 'customer.login.sign_in' | t }}</button>
+  {% endform %}
+  <p><a href="{{ routes.account_register_url }}">{{ 'customer.login.create_account' | t }}</a></p>
+</div>

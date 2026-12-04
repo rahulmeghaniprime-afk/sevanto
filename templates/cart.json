@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "banner": { "type": "sevanto-simple-banner", "settings": { "eyebrow": "", "heading": "", "description": "", "button_label": "" } },
+    "main": { "type": "sevanto-page-content", "settings": {} }
+  },
+  "order": ["banner", "main"]
+}

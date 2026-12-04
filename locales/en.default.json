@@ -1,0 +1,135 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content"
+  },
+  "general": {
+    "pagination": {
+      "page": "Page {{ number }}"
+    }
+  },
+  "sections": {
+    "announcement_bar": {
+      "announcement": "Store announcement"
+    },
+    "header": {
+      "open_menu": "Open navigation",
+      "menu": "Menu",
+      "mobile_navigation": "Mobile navigation",
+      "primary_navigation": "Primary navigation",
+      "home": "Home",
+      "search": "Search",
+      "account": "Account",
+      "cart": "Bag"
+    },
+    "footer": {
+      "footer_navigation": "Footer navigation",
+      "all_rights_reserved": "All rights reserved."
+    },
+    "banner": {
+      "shop_collection": "Explore the collection"
+    },
+    "content": {
+      "explore_all": "Explore all pieces",
+      "choose_variant": "Select your option",
+      "sold_out": "Sold out",
+      "quantity": "Quantity",
+      "no_products": "No products are available in this collection yet.",
+      "remove": "Remove",
+      "subtotal": "Subtotal",
+      "update_cart": "Update bag",
+      "checkout": "Continue to checkout",
+      "cart_empty": "Your bag is currently empty.",
+      "continue_shopping": "Continue shopping",
+      "search_label": "Search products and stories",
+      "search": "Search",
+      "no_search_results": "No results found. Try another search.",
+      "read_article": "Read story",
+      "password_label": "Store password",
+      "password_submit": "Enter store",
+      "contact_success": "Thank you. Your message has been sent.",
+      "contact_name": "Your name",
+      "contact_email": "Email address",
+      "contact_phone": "Phone number",
+      "contact_message": "How can we help?",
+      "contact_submit": "Send message"
+    },
+    "swiper": {
+      "carousel_role": "carousel",
+      "slide_role": "slide",
+      "slide_label": "{{index}} of {{slidesLength}}",
+      "previous": "Previous slide",
+      "next": "Next slide",
+      "go_to_slide": "Go to slide {{index}}",
+      "play": "Play announcements",
+      "pause": "Pause announcements",
+      "play_announcement": "Announcement rotation resumed.",
+      "pause_announcement": "Announcement rotation paused.",
+      "motion_disabled": "Automatic announcement rotation is disabled by your motion settings."
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you are looking for may have moved or is no longer available.",
+      "button": "Return home"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to bag"
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Sign in",
+      "email": "Email address",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "create_account": "Create an account"
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Create account"
+    },
+    "account": {
+      "title": "Your account",
+      "view_addresses": "Manage addresses",
+      "return": "Return to account"
+    },
+    "orders": {
+      "title": "Order history",
+      "none": "You have not placed any orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "password": "Create password",
+      "password_confirm": "Confirm password",
+      "submit": "Activate account"
+    },
+    "reset_password": {
+      "title": "Reset password",
+      "password": "New password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset password"
+    },
+    "addresses": {
+      "title": "Your addresses"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Your gift card",
+      "subtext": "Gift card balance",
+      "disabled": "This gift card is no longer active.",
+      "expired": "This gift card has expired.",
+      "shop_link": "Shop Sevanto"
+    }
+  }
+}

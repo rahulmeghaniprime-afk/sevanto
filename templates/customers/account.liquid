@@ -1,0 +1,15 @@
+{% section 'sevanto-simple-banner' %}
+<div class="page-width section-space customer-template">
+  <h1>{{ 'customer.account.title' | t }}</h1>
+  <p>{{ customer.name | escape }}</p>
+  <a href="{{ routes.account_addresses_url }}">{{ 'customer.account.view_addresses' | t }}</a>
+  <h2>{{ 'customer.orders.title' | t }}</h2>
+  {% paginate customer.orders by 20 %}
+    {% for order in customer.orders %}
+      <p><a href="{{ order.customer_url }}">{{ order.name }}</a> · {{ order.created_at | date: '%d %B %Y' }} · {{ order.total_price | money }}</p>
+    {% else %}
+      <p>{{ 'customer.orders.none' | t }}</p>
+    {% endfor %}
+    {{ paginate | default_pagination }}
+  {% endpaginate %}
+</div>

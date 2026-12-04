@@ -1,0 +1,118 @@
+/* Sevanto Swiper component styles only. Vendor defaults stay in swiper-bundle.min.css. */
+[data-swiper-component],
+.swiper[data-sevanto-swiper] {
+  --swiper-navigation-color: var(--color-text-primary);
+  --swiper-navigation-size: 16px;
+  --swiper-pagination-color: var(--color-text-primary);
+  --swiper-pagination-bullet-inactive-color: var(--color-text-secondary);
+  --swiper-pagination-bullet-inactive-opacity: 0.45;
+  --swiper-pagination-bullet-size: 6px;
+  --swiper-pagination-bullet-horizontal-gap: 5px;
+}
+
+.swiper[data-sevanto-swiper] {
+  width: 100%;
+  min-width: 0;
+}
+
+[data-swiper-component] [data-swiper-prev],
+[data-swiper-component] [data-swiper-next],
+.swiper[data-sevanto-swiper] [data-swiper-prev],
+.swiper[data-sevanto-swiper] [data-swiper-next] {
+  appearance: none;
+  position: static;
+  inset: auto;
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--button-radius, 0);
+  background: var(--color-card-background);
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+  transition: color var(--motion-fast, 150ms) var(--ease-ui, ease), background-color var(--motion-fast, 150ms) var(--ease-ui, ease), border-color var(--motion-fast, 150ms) var(--ease-ui, ease), opacity var(--motion-fast, 150ms) var(--ease-ui, ease), transform var(--motion-fast, 150ms) var(--ease-ui, ease);
+}
+
+[data-swiper-component] [data-swiper-prev]:active,
+[data-swiper-component] [data-swiper-next]:active,
+.swiper[data-sevanto-swiper] [data-swiper-prev]:active,
+.swiper[data-sevanto-swiper] [data-swiper-next]:active {
+  transform: scale(0.96);
+}
+
+[data-swiper-component] [data-swiper-prev].swiper-button-disabled,
+[data-swiper-component] [data-swiper-next].swiper-button-disabled,
+[data-swiper-component] [data-swiper-prev][aria-disabled='true'],
+[data-swiper-component] [data-swiper-next][aria-disabled='true'],
+.swiper[data-sevanto-swiper] [data-swiper-prev].swiper-button-disabled,
+.swiper[data-sevanto-swiper] [data-swiper-next].swiper-button-disabled,
+.swiper[data-sevanto-swiper] [data-swiper-prev][aria-disabled='true'],
+.swiper[data-sevanto-swiper] [data-swiper-next][aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+[data-swiper-component] [data-swiper-pagination],
+.swiper[data-sevanto-swiper] [data-swiper-pagination],
+.swiper[data-sevanto-swiper] .swiper-pagination {
+  position: relative;
+  inset: auto;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin: 22px 0 0;
+}
+
+.swiper[data-sevanto-swiper] .swiper-pagination-bullet {
+  flex: 0 0 auto;
+}
+
+[data-swiper-component] :is([data-swiper-prev], [data-swiper-next]):focus-visible,
+[data-swiper-component] .swiper-pagination-bullet:focus-visible,
+.swiper[data-sevanto-swiper] :is([data-swiper-prev], [data-swiper-next], .swiper-pagination-bullet):focus-visible {
+  outline: 2px solid var(--color-focus-outline);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-swiper-component] [data-swiper-prev]:hover,
+  [data-swiper-component] [data-swiper-next]:hover,
+  .swiper[data-sevanto-swiper] [data-swiper-prev]:hover,
+  .swiper[data-sevanto-swiper] [data-swiper-next]:hover {
+    border-color: var(--color-text-primary);
+    background: var(--color-text-primary);
+    color: var(--color-text-inverse);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-swiper-component] [data-swiper-prev],
+  [data-swiper-component] [data-swiper-next],
+  .swiper[data-sevanto-swiper] [data-swiper-prev],
+  .swiper[data-sevanto-swiper] [data-swiper-next] {
+    transition: none;
+  }
+}
+
+.announcement-bar__autoplay-toggle {
+  transition: opacity var(--motion-fast, 150ms) var(--ease-ui, ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .announcement-bar__autoplay-toggle:not(:disabled):hover {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-bar__autoplay-toggle {
+    transition: none;
+  }
+}

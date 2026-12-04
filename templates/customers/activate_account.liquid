@@ -1,0 +1,12 @@
+{% section 'sevanto-simple-banner' %}
+<div class="page-width section-space customer-template">
+  <h1>{{ 'customer.activate_account.title' | t }}</h1>
+  {% form 'activate_customer_password' %}
+    {{ form.errors | default_errors }}
+    <label for="ActivatePassword">{{ 'customer.activate_account.password' | t }}</label>
+    <input class="field" id="ActivatePassword" type="password" name="customer[password]" required>
+    <label for="ActivatePasswordConfirm">{{ 'customer.activate_account.password_confirm' | t }}</label>
+    <input class="field" id="ActivatePasswordConfirm" type="password" name="customer[password_confirmation]" required>
+    <button class="button button--primary" type="submit">{{ 'customer.activate_account.submit' | t }}</button>
+  {% endform %}
+</div>

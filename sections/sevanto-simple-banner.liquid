@@ -1,0 +1,63 @@
+{% liquid
+  assign banner_heading = section.settings.heading | default: page_title
+  assign banner_description = section.settings.description
+  assign banner_image = section.settings.image
+  if banner_description == blank
+    case template.name
+      when 'index'
+        assign banner_description = settings.brand_signature
+      when 'product'
+        assign banner_description = product.description | strip_html | truncate: 180
+      when 'collection'
+        assign banner_description = collection.description | strip_html | truncate: 180
+      when 'page'
+        assign banner_description = page.content | strip_html | truncate: 180
+      when 'blog'
+        assign banner_description = blog.description | strip_html | truncate: 180
+      when 'article'
+        assign banner_description = article.excerpt_or_content | strip_html | truncate: 180
+    endcase
+  endif
+%}
+<section class="sevanto-banner{% if banner_image != blank %} sevanto-banner--image{% endif %}"{% if banner_image != blank %} style="--banner-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }}"{% endif %}>
+  {% if banner_image != blank %}
+    <div class="sevanto-banner__media">
+      {{ banner_image | image_url: width: 2200 | image_tag: widths: '750, 1100, 1500, 1800, 2200', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: banner_image.alt }}
+    </div>
+  {% endif %}
+  <div class="sevanto-banner__content page-width sevanto-banner__content--{{ section.settings.alignment }}">
+    {% if section.settings.eyebrow != blank %}
+      <p class="eyebrow sevanto-banner__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {% endif %}
+    {% if banner_heading != blank %}
+      <h1 class="sevanto-banner__heading">{{ banner_heading | escape }}</h1>
+    {% endif %}
+    {% if banner_description != blank %}
+      <p class="sevanto-banner__description">{{ banner_description | strip_html | escape }}</p>
+    {% endif %}
+    {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+      <a class="button button--primary" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+    {% elsif template.name == 'index' %}
+      <a class="button button--primary" href="{{ routes.all_products_collection_url }}">{{ 'sections.banner.shop_collection' | t }}</a>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Simple banner",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "SEVANTO" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Modern Indian occasion wear" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Considered pieces for weddings, celebrations and the moments that matter." },
+    { "type": "image_picker", "id": "image", "label": "Desktop banner image" },
+    { "type": "range", "id": "overlay_opacity", "label": "Image overlay strength", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 35 },
+    { "type": "select", "id": "alignment", "label": "Content alignment", "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" } ], "default": "left" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Explore the collection" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [
+    { "name": "Simple banner" }
+  ]
+}
+{% endschema %}

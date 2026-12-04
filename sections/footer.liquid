@@ -1,0 +1,62 @@
+{% liquid
+  assign footer_menu = section.settings.menu
+  assign brand_name = settings.brand_name | default: shop.name
+%}
+<footer class="site-footer">
+  <div class="site-footer__inner page-width">
+    <div class="site-footer__brand-column">
+      <a class="site-footer__brand" href="{{ routes.root_url }}">{{ brand_name | escape }}</a>
+      {% if section.settings.description != blank %}
+        <div class="site-footer__description">{{ section.settings.description }}</div>
+      {% endif %}
+    </div>
+
+    {% if footer_menu != blank %}
+      <nav class="site-footer__navigation" aria-label="{{ 'sections.footer.footer_navigation' | t }}">
+        {% if section.settings.menu_heading != blank %}
+          <h2 class="footer-heading">{{ section.settings.menu_heading | escape }}</h2>
+        {% endif %}
+        <ul role="list">
+          {% for link in footer_menu.links %}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+
+    <div class="site-footer__contact">
+      {% if section.settings.contact_heading != blank %}
+        <h2 class="footer-heading">{{ section.settings.contact_heading | escape }}</h2>
+      {% endif %}
+      {% if shop.email != blank %}
+        <a href="mailto:{{ shop.email }}">{{ shop.email | escape }}</a>
+      {% endif %}
+      <div class="site-footer__social">
+        {% if settings.social_instagram != blank %}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+        {% if settings.social_facebook != blank %}<a href="{{ settings.social_facebook }}" target="_blank" rel="noopener">Facebook</a>{% endif %}
+        {% if settings.social_pinterest != blank %}<a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener">Pinterest</a>{% endif %}
+        {% if settings.social_youtube != blank %}<a href="{{ settings.social_youtube }}" target="_blank" rel="noopener">YouTube</a>{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="site-footer__bottom page-width">
+    <p class="copyright">{% if section.settings.copyright_text != blank %}{{ section.settings.copyright_text | escape }}{% else %}© {{ 'now' | date: '%Y' }} {{ brand_name | escape }}{% endif %}</p>
+    <p class="footer-muted">{{ 'sections.footer.all_rights_reserved' | t }}</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "richtext", "id": "description", "label": "Brand description", "default": "<p>Modern Indian occasion wear, considered for the moments that matter.</p>" },
+    { "type": "text", "id": "menu_heading", "label": "Navigation heading", "default": "Explore" },
+    { "type": "link_list", "id": "menu", "label": "Footer menu" },
+    { "type": "text", "id": "contact_heading", "label": "Contact heading", "default": "Get in touch" },
+    { "type": "text", "id": "copyright_text", "label": "Copyright text", "default": "© Sevanto" }
+  ],
+  "presets": [
+    { "name": "Footer" }
+  ]
+}
+{% endschema %}

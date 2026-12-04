@@ -1,0 +1,592 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Sevanto",
+    "theme_author": "Comeasy",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://comeasy.app"
+  },
+  {
+    "name": "Brand identity",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width",
+        "min": 80,
+        "max": 280,
+        "step": 10,
+        "unit": "px",
+        "default": 180
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand name",
+        "default": "Sevanto"
+      },
+      {
+        "type": "text",
+        "id": "brand_signature",
+        "label": "Brand signature",
+        "default": "Modern Indian occasion wear"
+      }
+    ]
+  },
+  {
+    "name": "Page surfaces",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_page_background",
+        "label": "Primary page background",
+        "default": "#FCFAF6",
+        "info": "Default background for the full page and main content canvas."
+      },
+      {
+        "type": "color",
+        "id": "color_section_background",
+        "label": "Secondary section background",
+        "default": "#F3EEE6",
+        "info": "Alternate background for editorial sections, collection bands and visual separation."
+      },
+      {
+        "type": "color",
+        "id": "color_card_background",
+        "label": "Card and content background",
+        "default": "#FFFFFF",
+        "info": "Background for product cards, content panels and elevated surfaces."
+      },
+      {
+        "type": "color",
+        "id": "color_overlay_background",
+        "label": "Overlay and drawer background",
+        "default": "#201B1B",
+        "info": "Background for dark overlays, modal scrims and dark utility panels."
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "Display and heading font",
+        "default": "serif"
+      },
+      {
+        "type": "font_picker",
+        "id": "body_font",
+        "label": "Body and interface font",
+        "default": "sans_serif_n4"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Heading scale",
+        "min": 85,
+        "max": 120,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "body_font_size",
+        "label": "Body font size",
+        "min": 14,
+        "max": 19,
+        "step": 1,
+        "unit": "px",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "body_line_height",
+        "label": "Body line height",
+        "min": 1.3,
+        "max": 1.8,
+        "step": 0.1,
+        "default": 1.6
+      }
+    ]
+  },
+  {
+    "name": "Layout and spacing",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Maximum content width",
+        "min": 1120,
+        "max": 1760,
+        "step": 40,
+        "unit": "px",
+        "default": 1520
+      },
+      {
+        "type": "range",
+        "id": "page_gutter_desktop",
+        "label": "Desktop page gutter",
+        "min": 20,
+        "max": 64,
+        "step": 2,
+        "unit": "px",
+        "default": 40
+      },
+      {
+        "type": "range",
+        "id": "page_gutter_mobile",
+        "label": "Mobile page gutter",
+        "min": 12,
+        "max": 28,
+        "step": 2,
+        "unit": "px",
+        "default": 18
+      },
+      {
+        "type": "range",
+        "id": "section_space_desktop",
+        "label": "Desktop section spacing",
+        "min": 40,
+        "max": 144,
+        "step": 4,
+        "unit": "px",
+        "default": 88
+      },
+      {
+        "type": "range",
+        "id": "section_space_mobile",
+        "label": "Mobile section spacing",
+        "min": 28,
+        "max": 80,
+        "step": 4,
+        "unit": "px",
+        "default": 48
+      },
+      {
+        "type": "range",
+        "id": "grid_gap",
+        "label": "Grid gap",
+        "min": 8,
+        "max": 36,
+        "step": 2,
+        "unit": "px",
+        "default": 20
+      },
+      {
+        "type": "select",
+        "id": "product_image_ratio",
+        "label": "Product image ratio",
+        "options": [
+          {
+            "value": "portrait",
+            "label": "Portrait 3:4"
+          },
+          {
+            "value": "square",
+            "label": "Square 1:1"
+          },
+          {
+            "value": "landscape",
+            "label": "Landscape 4:3"
+          }
+        ],
+        "default": "portrait"
+      }
+    ]
+  },
+  {
+    "name": "Interface styling",
+    "settings": [
+      {
+        "type": "select",
+        "id": "button_shape",
+        "label": "Button shape",
+        "options": [
+          {
+            "value": "square",
+            "label": "Architectural square"
+          },
+          {
+            "value": "soft",
+            "label": "Soft corner"
+          },
+          {
+            "value": "pill",
+            "label": "Pill"
+          }
+        ],
+        "default": "square"
+      },
+      {
+        "type": "range",
+        "id": "card_radius",
+        "label": "Card corner radius",
+        "min": 0,
+        "max": 20,
+        "step": 2,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "checkbox",
+        "id": "show_card_borders",
+        "label": "Use subtle card borders",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Product discovery",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_product_vendor",
+        "label": "Show product vendor",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "show_secondary_product_image",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_product_badges",
+        "label": "Show product badges",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_predictive_search",
+        "label": "Enable predictive search",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Shopping experience",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart presentation",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Cart drawer"
+          },
+          {
+            "value": "page",
+            "label": "Cart page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_currency_code",
+        "label": "Show currency code with prices",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Motion and accessibility",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_motion",
+        "label": "Enable subtle interface motion",
+        "default": true,
+        "info": "Visitor device reduced-motion preferences are always respected."
+      }
+    ]
+  },
+  {
+    "name": "Social links",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest",
+        "label": "Pinterest"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube"
+      }
+    ]
+  },
+  {
+    "name": "Text colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_text_primary",
+        "label": "Primary text color",
+        "default": "#201B1B",
+        "info": "Main headings, body copy, product names and prices on light backgrounds."
+      },
+      {
+        "type": "color",
+        "id": "color_text_secondary",
+        "label": "Secondary text color",
+        "default": "#665F59",
+        "info": "Descriptions, captions, helper text and metadata on light backgrounds."
+      },
+      {
+        "type": "color",
+        "id": "color_text_inverse",
+        "label": "Inverse text color",
+        "default": "#FCFAF6",
+        "info": "Text and icons placed on dark backgrounds."
+      },
+      {
+        "type": "color",
+        "id": "color_text_link",
+        "label": "Text link color",
+        "default": "#782A3F",
+        "info": "Inline links and text-based actions on light backgrounds."
+      }
+    ]
+  },
+  {
+    "name": "Header colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_header_background",
+        "label": "Header background color",
+        "default": "#FCFAF6",
+        "info": "Main desktop and mobile header surface."
+      },
+      {
+        "type": "color",
+        "id": "color_header_text",
+        "label": "Header text and icon color",
+        "default": "#201B1B",
+        "info": "Logo fallback, navigation labels, search, account and cart icons."
+      },
+      {
+        "type": "color",
+        "id": "color_header_border",
+        "label": "Header divider and border color",
+        "default": "#DED6CA",
+        "info": "Thin lines separating the header from page content."
+      },
+      {
+        "type": "color",
+        "id": "color_mega_menu_background",
+        "label": "Mega menu background color",
+        "default": "#FFFFFF",
+        "info": "Dropdown and full-width mega menu surface."
+      },
+      {
+        "type": "color",
+        "id": "color_announcement_background",
+        "label": "Announcement bar background color",
+        "default": "#201B1B",
+        "info": "Top promotional or service message strip."
+      },
+      {
+        "type": "color",
+        "id": "color_announcement_text",
+        "label": "Announcement bar text color",
+        "default": "#FCFAF6",
+        "info": "Text and icons inside the announcement bar."
+      }
+    ]
+  },
+  {
+    "name": "Footer colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_footer_background",
+        "label": "Footer background color",
+        "default": "#201B1B",
+        "info": "Main footer surface. This is intentionally dark for a strong brand finish."
+      },
+      {
+        "type": "color",
+        "id": "color_footer_heading",
+        "label": "Footer heading color",
+        "default": "#FCFAF6",
+        "info": "Footer column headings and prominent footer labels."
+      },
+      {
+        "type": "color",
+        "id": "color_footer_text",
+        "label": "Footer body text color",
+        "default": "#E7DED3",
+        "info": "Footer links, paragraphs and primary footer copy."
+      },
+      {
+        "type": "color",
+        "id": "color_footer_muted",
+        "label": "Footer secondary text color",
+        "default": "#C7BDB4",
+        "info": "Copyright, secondary notes and subdued footer information."
+      },
+      {
+        "type": "color",
+        "id": "color_footer_border",
+        "label": "Footer divider and border color",
+        "default": "#514746",
+        "info": "Footer separators and subtle borders on the dark surface."
+      }
+    ]
+  },
+  {
+    "name": "Button colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_button_primary_background",
+        "label": "Primary button background color",
+        "default": "#782A3F",
+        "info": "Main actions such as Add to cart, Buy now and primary calls to action."
+      },
+      {
+        "type": "color",
+        "id": "color_button_primary_text",
+        "label": "Primary button text and icon color",
+        "default": "#FFFFFF",
+        "info": "Text and icons on the primary button background."
+      },
+      {
+        "type": "color",
+        "id": "color_button_primary_hover_background",
+        "label": "Primary button hover background color",
+        "default": "#201B1B",
+        "info": "Primary button background while hovered or focused by pointer."
+      },
+      {
+        "type": "color",
+        "id": "color_button_primary_hover_text",
+        "label": "Primary button hover text and icon color",
+        "default": "#FFFFFF",
+        "info": "Primary button text and icons while hovered."
+      },
+      {
+        "type": "color",
+        "id": "color_button_secondary_background",
+        "label": "Secondary button background color",
+        "default": "#F3EEE6",
+        "info": "Supporting actions such as View details, Continue shopping and secondary calls to action."
+      },
+      {
+        "type": "color",
+        "id": "color_button_secondary_text",
+        "label": "Secondary button text and icon color",
+        "default": "#201B1B",
+        "info": "Text and icons on the secondary button background."
+      },
+      {
+        "type": "color",
+        "id": "color_button_secondary_border",
+        "label": "Secondary button border color",
+        "default": "#201B1B",
+        "info": "Outline around secondary buttons."
+      },
+      {
+        "type": "color",
+        "id": "color_button_secondary_hover_background",
+        "label": "Secondary button hover background color",
+        "default": "#201B1B",
+        "info": "Secondary button background while hovered or focused by pointer."
+      },
+      {
+        "type": "color",
+        "id": "color_button_secondary_hover_text",
+        "label": "Secondary button hover text and icon color",
+        "default": "#FFFFFF",
+        "info": "Secondary button text and icons while hovered."
+      }
+    ]
+  },
+  {
+    "name": "Forms and status colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_input_background",
+        "label": "Input and selector background color",
+        "default": "#FFFFFF",
+        "info": "Search, email, text, select and quantity input surfaces."
+      },
+      {
+        "type": "color",
+        "id": "color_input_text",
+        "label": "Input and selector text color",
+        "default": "#201B1B",
+        "info": "Entered text, selected values and placeholder-independent field text."
+      },
+      {
+        "type": "color",
+        "id": "color_input_border",
+        "label": "Input and selector border color",
+        "default": "#B8ADA0",
+        "info": "Default border for fields, selectors and form controls."
+      },
+      {
+        "type": "color",
+        "id": "color_focus_outline",
+        "label": "Keyboard focus outline color",
+        "default": "#782A3F",
+        "info": "Visible focus ring for keyboard navigation and active controls."
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale and discount color",
+        "default": "#782A3F",
+        "info": "Sale prices, discount labels and promotional emphasis."
+      },
+      {
+        "type": "color",
+        "id": "color_success",
+        "label": "Success and availability color",
+        "default": "#28624A",
+        "info": "In-stock, success and confirmation states."
+      }
+    ]
+  },
+  {
+    "name": "Brand accent color",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_error",
+        "label": "Error and unavailable color",
+        "default": "#9B3037",
+        "info": "Form errors, unavailable states and destructive feedback."
+      }
+    ]
+  }
+]

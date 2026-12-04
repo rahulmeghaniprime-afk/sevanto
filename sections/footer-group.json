@@ -1,0 +1,16 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "main-footer": {
+      "type": "footer",
+      "settings": {
+        "description": "<p>Modern Indian occasion wear, considered for the moments that matter.</p>",
+        "menu_heading": "Explore",
+        "menu": "footer",
+        "contact_heading": "Get in touch"
+      }
+    }
+  },
+  "order": ["main-footer"]
+}

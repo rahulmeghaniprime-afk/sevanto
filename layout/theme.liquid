@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {% liquid
+      assign brand_name = settings.brand_name | default: shop.name
+      assign brand_signature = settings.brand_signature
+      assign seo_description = page_description | default: shop.description
+    %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_page_background }}">
+    <meta property="og:site_name" content="{{ brand_name | escape }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    <meta property="og:description" content="{{ seo_description | strip_html | escape }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <title>{{ page_title }}{% unless page_title contains brand_name %} — {{ brand_name }}{% endunless %}</title>
+    {% if seo_description != blank %}<meta name="description" content="{{ seo_description | strip_html | escape }}">{% endif %}
+    {% if settings.favicon != blank %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">{% endif %}
+    {% render 'sevanto-theme-tokens', heading_font: settings.heading_font, body_font: settings.body_font %}
+
+    {%- comment -%}Render-blocking styles are loaded in the head so the announcement, header and first page section never flash unstyled.{%- endcomment -%}
+    {{ 'sevanto-foundation.css' | asset_url | stylesheet_tag }}
+    {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+    {{ 'sevanto-swiper.css' | asset_url | stylesheet_tag }}
+
+    {%- comment -%}Local vendor first, then theme initializer. defer preserves execution order and avoids blocking HTML parsing.{%- endcomment -%}
+    <script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'sevanto-swiper.js' | asset_url }}" data-swiper-module="{{ 'sevanto-swiper-lifecycle.js' | asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body class="template-{{ template.name | handle }}" data-brand="{{ brand_name | handle }}" data-brand-signature="{{ brand_signature | escape }}" data-motion="{% if settings.enable_motion %}true{% else %}false{% endif %}">
+    <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+    <div class="sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
+    {% sections 'header-group' %}
+    <main id="MainContent" role="main" tabindex="-1">{{ content_for_layout }}</main>
+    {% sections 'footer-group' %}
+  </body>
+</html>

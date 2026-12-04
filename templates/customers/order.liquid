@@ -1,0 +1,9 @@
+{% section 'sevanto-simple-banner' %}
+<div class="page-width section-space customer-template">
+  <h1>{{ 'customer.order.title' | t: name: order.name }}</h1>
+  <p>{{ order.created_at | date: '%d %B %Y' }}</p>
+  {% for line_item in order.line_items %}
+    <p>{{ line_item.title | escape }} × {{ line_item.quantity }} — {{ line_item.final_line_price | money }}</p>
+  {% endfor %}
+  <p><strong>{{ order.total_price | money }}</strong></p>
+</div>

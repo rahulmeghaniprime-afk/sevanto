@@ -1,0 +1,103 @@
+{% liquid
+  assign announcement_count = 0
+  assign announcement_label = 'sections.announcement_bar.announcement' | t
+  for block in section.blocks
+    if block.settings.message != blank
+      assign announcement_count = announcement_count | plus: 1
+    endif
+  endfor
+%}
+{% if announcement_count > 0 %}
+  <div class="announcement-bar{% unless section.settings.show_on_mobile %} announcement-bar--desktop-only{% endunless %}" role="region" aria-label="{{ announcement_label | escape }}">
+    {% if announcement_count > 1 %}
+      <div class="announcement-bar__slider-shell" data-swiper-component>
+        <div
+          class="announcement-bar__viewport swiper"
+          data-sevanto-swiper
+          data-swiper-slides-mobile="1"
+          data-swiper-gap="0"
+          data-swiper-speed="300"
+          data-swiper-autoplay="true"
+          data-swiper-rewind="true"
+          data-swiper-autoplay-delay="{{ section.settings.autoplay_interval | times: 1000 }}"
+          tabindex="0"
+          {% render 'sevanto-swiper-attributes', label: announcement_label %}
+        >
+          <div class="swiper-wrapper">
+            {% for block in section.blocks %}
+              {% if block.settings.message != blank %}
+                <div class="swiper-slide announcement-bar__slide" {{ block.shopify_attributes }}>
+                  {% if block.settings.link != blank %}
+                    <a class="announcement-bar__link" href="{{ block.settings.link }}"{% if block.settings.open_new_tab %} target="_blank" rel="noopener"{% endif %}>
+                      {{ block.settings.message | escape }}
+                    </a>
+                  {% else %}
+                    <p class="announcement-bar__message">{{ block.settings.message | escape }}</p>
+                  {% endif %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+        <button
+          class="announcement-bar__autoplay-toggle"
+          type="button"
+          data-swiper-autoplay-toggle
+          data-swiper-play-label="{{ 'sections.swiper.play' | t | escape }}"
+          data-swiper-pause-label="{{ 'sections.swiper.pause' | t | escape }}"
+          data-swiper-play-announcement="{{ 'sections.swiper.play_announcement' | t | escape }}"
+          data-swiper-pause-announcement="{{ 'sections.swiper.pause_announcement' | t | escape }}"
+          data-swiper-motion-disabled-label="{{ 'sections.swiper.motion_disabled' | t | escape }}"
+          aria-label="{{ 'sections.swiper.pause' | t | escape }}"
+        >
+          <span class="announcement-bar__autoplay-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    {% else %}
+      {% for block in section.blocks %}
+        {% if block.settings.message != blank %}
+          <div class="announcement-bar__single" {{ block.shopify_attributes }}>
+            {% if block.settings.link != blank %}
+              <a class="announcement-bar__link" href="{{ block.settings.link }}"{% if block.settings.open_new_tab %} target="_blank" rel="noopener"{% endif %}>
+                {{ block.settings.message | escape }}
+              </a>
+            {% else %}
+              <p class="announcement-bar__message">{{ block.settings.message | escape }}</p>
+            {% endif %}
+          </div>
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "checkbox", "id": "show_on_mobile", "label": "Show on mobile", "default": true },
+    { "type": "range", "id": "autoplay_interval", "label": "Auto-slide interval", "info": "Time between announcements when multiple announcement blocks are present.", "min": 2, "max": 12, "step": 1, "unit": "s", "default": 5 }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        { "type": "text", "id": "message", "label": "Message", "default": "Modern Indian occasion wear for the moments that matter." },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "checkbox", "id": "open_new_tab", "label": "Open link in a new tab", "default": false }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [
+        { "type": "announcement" }
+      ]
+    }
+  ]
+}
+{% endschema %}
